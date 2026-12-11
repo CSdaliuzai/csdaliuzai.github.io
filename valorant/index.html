@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>你是哪种无畏契约人格？｜32题开黑人格测试</title>
+<meta name="description" content="32道开黑现场小题，测出你打无畏契约时的真实人格。10种结果：一枪超人、人形雷达、定海神针、铁门焊工、老六艺术家、数据复盘党、队伍氧气、上头战士、快乐搭子、万金油。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#080F14;
+    --panel:#0F1B22;
+    --panel2:#13242C;
+    --line:rgba(255,255,255,.10);
+    --ink:#ECE8E1;
+    --dim:#8A98A2;
+    --red:#FF4655;
+    --teal:#0FE3B4;
+    --violet:#A98CFF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 108% -6%, rgba(255,70,85,.20) 0%, rgba(255,70,85,0) 62%),
+      radial-gradient(760px 420px at -10% 8%, rgba(15,227,180,.16) 0%, rgba(15,227,180,0) 58%),
+      var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:520px;margin:0 auto;padding:16px 18px calc(36px + env(safe-area-inset-bottom));}
+  .view{display:none;}
+  .view.active{display:block;animation:rise .36s cubic-bezier(.22,.9,.3,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  /* ---------- 封面 ---------- */
+  .brand{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--dim);}
+  .brand i{width:20px;height:2px;background:var(--red);display:block;}
+  .hero{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px var(--line);}
+  .hero img{display:block;width:100%;height:auto;}
+  h1{font-size:31px;line-height:1.24;font-weight:900;letter-spacing:-.6px;margin:18px 0 8px;}
+  h1 b{color:var(--red);}
+  .sub{margin:0 0 14px;font-size:13.5px;color:var(--dim);letter-spacing:.2px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;}
+  .chip{font-size:12px;color:#C9D5DA;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-weight:500;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:17px 18px;border-radius:14px;border:none;
+    font-family:inherit;font-size:17px;font-weight:900;letter-spacing:1px;cursor:pointer;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn.primary{background:linear-gradient(120deg,#FF4655 0%,#FF7A6A 100%);color:#fff;box-shadow:0 14px 30px rgba(255,70,85,.34);}
+  .btn.ghost{background:rgba(255,255,255,.04);color:var(--dim);border:1px solid var(--line);font-size:15px;font-weight:700;letter-spacing:.5px;padding:13px 18px;}
+  .tiny{margin:14px 2px 0;font-size:11.5px;line-height:1.7;color:#6C7A83;text-align:center;}
+
+  /* ---------- 答题 ---------- */
+  .qhead{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--dim);margin:6px 2px 9px;}
+  .qhead b{color:var(--teal);font-size:15px;letter-spacing:0;}
+  .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0FE3B4,#FF4655);transition:width .32s cubic-bezier(.22,.9,.3,1);}
+  .qcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 20px 20px;margin-top:16px;box-shadow:0 20px 40px rgba(0,0,0,.4);}
+  .qno{margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:3px;color:var(--red);}
+  .qtext{margin:0 0 18px;font-size:20.5px;line-height:1.48;font-weight:800;letter-spacing:-.2px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;
+    padding:14px 14px;font-family:inherit;font-size:15px;line-height:1.55;color:#DCE4E8;
+    cursor:pointer;transition:all .18s ease;
+  }
+  .opt .k{
+    flex:0 0 22px;height:22px;border-radius:6px;background:rgba(255,255,255,.08);color:#9FB0B9;
+    font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;
+    transition:all .18s ease;
+  }
+  .opt span.t{flex:1;}
+  .opt:hover{border-color:rgba(15,227,180,.45);background:rgba(15,227,180,.05);}
+  .opt.picked{border-color:var(--red);background:rgba(255,70,85,.12);}
+  .opt.picked .k{background:var(--red);color:#fff;}
+  .qfoot{display:flex;gap:10px;margin-top:14px;}
+
+  /* ---------- 结果 ---------- */
+  .rescard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:0 22px 44px rgba(0,0,0,.45);overflow:hidden;}
+  .rescard::before{content:"";position:absolute;width:240px;height:240px;right:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,70,85,.22),rgba(255,70,85,0) 70%);}
+  .stamp{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:2px;color:var(--teal);border:1px solid rgba(15,227,180,.35);border-radius:6px;padding:5px 8px;margin-bottom:14px;}
+  .emoji{font-size:42px;line-height:1;margin-bottom:8px;}
+  .resname{font-size:31px;font-weight:900;letter-spacing:-1px;margin:0 0 8px;}
+  .resname small{display:block;font-size:11px;font-weight:800;letter-spacing:3px;color:var(--dim);margin-bottom:8px;}
+  .slogan{font-size:16px;font-weight:800;color:var(--red);margin:0 0 16px;line-height:1.5;}
+  .tagline{display:inline-block;font-size:12px;font-weight:700;color:#BFE9DE;background:rgba(15,227,180,.10);border-radius:6px;padding:5px 9px;}
+  .block{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
+  .block h3{margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:3px;color:var(--dim);}
+  .block p{margin:0;font-size:14.5px;line-height:1.8;color:#D6DEE3;}
+
+  .aux{margin-top:12px;background:rgba(169,140,255,.08);border:1px solid rgba(169,140,255,.28);border-radius:16px;padding:16px 18px;}
+  .aux h4{margin:0 0 6px;font-size:12px;font-weight:800;color:#C7B6FF;letter-spacing:1px;}
+  .aux p{margin:0;font-size:13.5px;line-height:1.7;color:#C2CBD2;}
+
+  .mix{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;}
+  .mix h4{margin:0 0 12px;font-size:10.5px;font-weight:800;letter-spacing:3px;color:var(--dim);}
+  .row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px;}
+  .row .nm{flex:0 0 86px;color:#C9D5DA;font-weight:600;}
+  .row .tr{flex:1;height:7px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;}
+  .row .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0FE3B4,#FF4655);}
+  .row .ct{flex:0 0 26px;text-align:right;color:var(--dim);font-size:11.5px;}
+
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+  .foot-note{margin:16px 4px 0;font-size:11.5px;line-height:1.75;color:#6C7A83;text-align:center;}
+
+  .toast{
+    position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);
+    background:rgba(236,232,225,.95);color:#0F1B22;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .28s ease;z-index:99;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (max-width:360px){
+    h1{font-size:26px;} .qtext{font-size:19px;} .resname{font-size:27px;} .row .nm{flex:0 0 76px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 视图：封面 ===== -->
+  <section class="view active" id="v-cover">
+    <div class="brand"><i></i>开黑人格测试<i></i></div>
+    <div class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wu40bXdQooLTYNxUOtQcSGt6nAf" alt="你是哪种无畏契约人格"></div>
+    <h1>你是哪种<b>无畏契约人格</b>？</h1>
+    <p class="sub">32题 · 见枪识人 · 凭第一直觉选，别分析</p>
+    <div class="chips">
+      <span class="chip">一枪超人</span>
+      <span class="chip">人形雷达</span>
+      <span class="chip">定海神针</span>
+      <span class="chip">铁门焊工</span>
+      <span class="chip">老六艺术家</span>
+      <span class="chip">数据复盘党</span>
+      <span class="chip">队伍氧气</span>
+      <span class="chip">上头战士</span>
+      <span class="chip">快乐搭子</span>
+      <span class="chip">万金油</span>
+    </div>
+    <button class="btn primary" id="startBtn">开始测（约 2 分钟）</button>
+    <p class="tiny">非官方 · 纯玩家自娱自乐｜测完别拿它给队友分配座位</p>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section class="view" id="v-quiz">
+    <div class="qhead"><span>第 <b id="qNow">1</b> / 32 题</span><span id="qPct">3%</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="qcard" id="qcard">
+      <p class="qno" id="qno">Q1</p>
+      <h2 class="qtext" id="qtext">加载中…</h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="qfoot"><button class="btn ghost" id="backBtn">上一题</button></div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class="view" id="v-result">
+    <div id="resultBox"></div>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">复制结果，去评论区打卡</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+    </div>
+    <p class="foot-note">长按截屏即可保存结果｜每个人格都能赢，只是赢的方式不一样</p>
+  </section>
+
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ================= 结果池 ================= */
+var RESULTS = {
+  "一枪超人": {
+    emoji: "🎯",
+    slogan: "先冲为敬，剩下的交给队友",
+    persona: "人形开门器",
+    one: "别人进点前先扔三个技能，你进点前先深呼吸一口气。",
+    play: "开局永远第一个到门口；残局永远第一个倒下；战绩不是最高，但气势永远最足。",
+    role: "你是那根撞门柱——门被撞开了，队友才敢跟着进来。",
+    advice: "进点前多问一句“我上了，有人跟吗”。你的勇是有价值的，别浪费在没人跟的时候。"
+  },
+  "人形雷达": {
+    emoji: "📡",
+    slogan: "你比小地图还清楚对面在哪",
+    persona: "队伍的人形雷达",
+    one: "别人在打游戏，你在做侦察报告。",
+    play: "永远在报点；能凭一个脚步判断三个人；队友问“人呢”，你已经说了三遍。",
+    role: "你把“运气”翻译成了“情报”，让队伍少走很多冤枉路。",
+    advice: "偶尔也信一次直觉。不是所有信息都需要确认，敢打才拿得下那些五五开的回合。"
+  },
+  "定海神针": {
+    emoji: "🧭",
+    slogan: "全场最稳的那颗心脏",
+    persona: "队伍的心脏起搏器",
+    one: "全队都上头的时候，你是唯一一个还记得看经济的人。",
+    play: "会算钱；会劝架；会在语音里说“别急，还有时间”。",
+    role: "你把五个人的节奏拧成一股，不稳的时候大家先找你。",
+    advice: "稳住别人的时候，也给自己留一个“随便打打”的回合。长期高压会累。"
+  },
+  "铁门焊工": {
+    emoji: "🔒",
+    slogan: "你的点位，对面一辈子进不来",
+    persona: "点位焊死工程师",
+    one: "你守的那个点，对面宁愿绕远路。",
+    play: "一蹲一局不觉得无聊；能在一个角落待到全队都忘了你；对面进门第一个死。",
+    role: "你是队伍的后背，没人偷得了家。",
+    advice: "偶尔主动换一次位置，让对面猜不透，你的耐心会更值钱。"
+  },
+  "老六艺术家": {
+    emoji: "🥷",
+    slogan: "你不是不参团，你在等一个时机",
+    persona: "绕后行为艺术家",
+    one: "正面打多没意思，你偏爱从他们背后路过。",
+    play: "永远在地图边缘；队友在打正面，你在数对面几个背身；一局偷三个，队友都没看清你怎么做到的。",
+    role: "你一个人牵制了对面半支队伍的注意力。",
+    advice: "关键回合记得提前说一句“我绕后了”，让队友知道该等你三秒。"
+  },
+  "数据复盘党": {
+    emoji: "📊",
+    slogan: "打之前看攻略，打之后看录像",
+    persona: "自带帧数的分析师",
+    one: "别人输了怪队友，你输了会打开回放，看自己第几帧开的枪。",
+    play: "练枪有固定项目；知道每把枪的经济；队友吵架的时候你在看数据。",
+    role: "你是队伍里唯一会进化的人，一整个赛季过去，你的进步肉眼可见。",
+    advice: "别把每一局都当成考试。有时候赢了，比“打得对”更重要。"
+  },
+  "队伍氧气": {
+    emoji: "🫧",
+    slogan: "枪不一定最准，但没你不行",
+    persona: "全队情绪充电宝",
+    one: "你一句“没事没事”，比一个五杀还管用。",
+    play: "永远在夸人；输了第一个说“我的问题”；新来的队友都愿意跟着你走。",
+    role: "你让五个人愿意一起打第二十局。",
+    advice: "夸别人的时候也接住别人的夸，你也是需要被夸的那一个。"
+  },
+  "上头战士": {
+    emoji: "🔥",
+    slogan: "上一局 0-5，这一局我要打回来",
+    persona: "不服输永动机",
+    one: "你的字典里没有“算了”，只有“再来”。",
+    play: "越输越凶；同一个位置被杀了三次，还要去第四次；赢了不庆祝，输了不睡觉。",
+    role: "你让队伍永远不会提前认输。",
+    advice: "连输两把就起身喝口水。你的火力很珍贵，别烧在没有意义的地方。"
+  },
+  "快乐搭子": {
+    emoji: "🎈",
+    slogan: "输赢无所谓，主要是想聊天",
+    persona: "专业快乐供应商",
+    one: "你是全队唯一记得“这游戏是用来玩的”的人。",
+    play: "买了皮肤要展示；打着打着开始聊今天吃什么；输了还能笑出声。",
+    role: "你让排位像开黑，让开黑像聚会。",
+    advice: "认真一次试试。你会发现认真起来的自己，赢的时候笑得更开心。"
+  },
+  "万金油": {
+    emoji: "🧰",
+    slogan: "缺什么补什么，队伍的瑞士军刀",
+    persona: "全位置急救包",
+    one: "队友缺什么你补什么，连“没人愿意玩的位置”你都能玩明白。",
+    play: "五个位置都能顶；队友临时有事你接手；从来不说“我不会”。",
+    role: "你让这支队伍永远凑得齐五个人。",
+    advice: "找一个你真正想练的位置。一直补位的熟练，容易停在“还行”。"
+  }
+};
+
+/* ================= 32题 ================= */
+var QS = [
+  { q: "开局买枪，你的选择是——", o: [
+    ["全款暴徒加满甲，我要第一个进点", "一枪超人"],
+    ["买把便宜的，先起技能探点，情报比枪重要", "人形雷达"],
+    ["算一下团队经济，这局该省，我起个小枪陪队友", "定海神针"],
+    ["一手霰弹枪守着我的点，谁进来谁倒霉", "铁门焊工"]
+  ]},
+  { q: "队伍落后 0-4，你会——", o: [
+    ["稳住自己的点位，先别送，等队友回来", "铁门焊工"],
+    ["换条路绕出去，正面试试不行就偷一个", "老六艺术家"],
+    ["打开战绩面板，研究对面谁最肥、哪条路最空", "数据复盘党"],
+    ["开麦喊一句“没事，一分一分来”，先把气氛拉回来", "队伍氧气"]
+  ]},
+  { q: "队友在你面前空了三枪，你——", o: [
+    ["“没事没事，下一枪稳的”", "队伍氧气"],
+    ["自己冲上去补枪，心里已经骂了八百遍", "上头战士"],
+    ["笑出声：“兄弟你这枪法，和我有得一拼”", "快乐搭子"],
+    ["什么也不说，默默把自己的位置往前挪一格", "万金油"]
+  ]},
+  { q: "选英雄倒计时最后三秒，你——", o: [
+    ["随便给我什么都行，反正我五个位置都能顶", "万金油"],
+    ["早就锁好了决斗者，倒数三秒全场最淡定的人就是我", "一枪超人"],
+    ["挑一个能给信息的，开局先把对面摸清楚", "人形雷达"],
+    ["最后补位，顺手在语音里把阵容捋一遍", "定海神针"]
+  ]},
+  { q: "你在守点，脚步声从另一边传来，你——", o: [
+    ["报点、叫队友回防，自己卡住不送", "定海神针"],
+    ["原地不动，等他进门再打，我的点位我做主", "铁门焊工"],
+    ["悄悄摸出去绕他后面，正面打多没意思", "老六艺术家"],
+    ["心里默算他的路线和到达时间，提前架好枪", "数据复盘党"]
+  ]},
+  { q: "打完一局，你第一件事是——", o: [
+    ["看回放，算算自己哪几枪该打中", "数据复盘党"],
+    ["在语音里复盘“刚刚那波其实可以”，边聊边笑", "队伍氧气"],
+    ["直接再来一局，刚才那口气还没咽下去", "上头战士"],
+    ["打开战绩截图，发群里配一句“看我这波”", "快乐搭子"]
+  ]},
+  { q: "对面在公屏打出“gg ez”，你——", o: [
+    ["打字回个“谢谢老板”，然后继续玩我的", "快乐搭子"],
+    ["不理会，转头跟队友说“别理他，打好自己的”", "万金油"],
+    ["心里只有一句话：下一分我要一枪头", "一枪超人"],
+    ["顺手把他常蹲的位置记了下来", "人形雷达"]
+  ]},
+  { q: "1v3 残局，全队语音都安静了，你——", o: [
+    ["靠脚步和技能信息，一个一个算他们的位置", "人形雷达"],
+    ["先卡住最窄的口子，逼他们一个一个进来", "定海神针"],
+    ["蹲在最里面的角落，等他们自己送上来", "铁门焊工"],
+    ["反着走，从他们最想不到的方向摸一个背身", "老六艺术家"]
+  ]},
+  { q: "你的点位被突破了三次，你会——", o: [
+    ["换个思路，绕出去打他们的背身", "老六艺术家"],
+    ["开始算他们打这个点的概率，提前换位", "数据复盘党"],
+    ["语音里说“这个点我快顶不住了，谁帮我一下”，不硬扛", "队伍氧气"],
+    ["就不换，守到你服，位置是我的", "上头战士"]
+  ]},
+  { q: "队友是刚玩三天的新手，你——", o: [
+    ["嘴上说没事，身体已经开始自己打两个人的量", "上头战士"],
+    ["“跟着我走，我带你逛地图”", "快乐搭子"],
+    ["换一个自己能兜住全场的英雄，把活都干了", "万金油"],
+    ["让他跟在我后面，看我怎么做第一个进点的人", "一枪超人"]
+  ]},
+  { q: "你的主玩英雄被队友抢了，你——", o: [
+    ["那我拿个更凶的，反正总得有人进点", "一枪超人"],
+    ["正好，我换个能看信息的", "人形雷达"],
+    ["顺便在语音里重新分配一下位置", "定海神针"],
+    ["拿个守点的，正好安心蹲我的角落", "铁门焊工"]
+  ]},
+  { q: "队友都在前点，家里没人守，你——", o: [
+    ["我就守家，谁爱去前点谁去", "铁门焊工"],
+    ["躲在家里最阴的角落，等他们进来偷人", "老六艺术家"],
+    ["先看一眼经济和小地图，判断对面会不会来", "数据复盘党"],
+    ["主动回防，顺便在语音里把站位重新分一下", "队伍氧气"]
+  ]},
+  { q: "你连输三局，第四局开局——", o: [
+    ["开麦活跃气氛：“今天不适合上分，适合快乐”", "队伍氧气"],
+    ["直接锁最凶的英雄，今天必须打回来", "上头战士"],
+    ["换成娱乐模式，先笑一会儿再说", "快乐搭子"],
+    ["换英雄、换打法，总得变点什么", "万金油"]
+  ]},
+  { q: "匹配里遇到明显比你强很多的人，你——", o: [
+    ["换个位置配合他，他强就让他发挥", "万金油"],
+    ["不管他多强，先正面对一枪，输赢打完再说", "一枪超人"],
+    ["观察他的走位和架枪思路，记下来", "人形雷达"],
+    ["听他的，让他指挥，这局跟着节奏走", "定海神针"]
+  ]},
+  { q: "开局十秒，你已经——", o: [
+    ["在语音里布置谁去哪个点", "定海神针"],
+    ["蹲在自己的点位上，一动不动", "铁门焊工"],
+    ["摸到了对面最想不到的边路", "老六艺术家"],
+    ["在算这局该怎么打，前两把的对位数据我还记着", "数据复盘党"]
+  ]},
+  { q: "你最喜欢的一回合是——", o: [
+    ["我用一个技能，把他们的进攻完全读死", "数据复盘党"],
+    ["我们全队零死亡拿下，语音里一片欢呼", "队伍氧气"],
+    ["我一个人打退三个，队友都喊我名字", "上头战士"],
+    ["全队笑场，输赢已经不重要了", "快乐搭子"]
+  ]},
+  { q: "你觉得队伍里最不可缺的那种人是——", o: [
+    ["输了还能笑出来的那个", "快乐搭子"],
+    ["什么位置都能顶的那个", "万金油"],
+    ["敢第一个进点、把门撞开的那个", "一枪超人"],
+    ["能把对面位置读出来的那个", "人形雷达"]
+  ]},
+  { q: "加时赛 12-12，最后一回合，你——", o: [
+    ["先摸清对面站位，再决定打哪边", "人形雷达"],
+    ["把节奏压下来，别急，等他们犯错", "定海神针"],
+    ["守好自己那一面，别让人从我这儿过去", "铁门焊工"],
+    ["找机会绕一个背身，一个就够翻盘", "老六艺术家"]
+  ]},
+  { q: "经济局（半买），你——", o: [
+    ["什么都不买，蹲到对面尸体旁边捡枪", "老六艺术家"],
+    ["翻攻略，看这局最优的经济分配", "数据复盘党"],
+    ["统一喊一下买什么，别有人乱花", "队伍氧气"],
+    ["管他呢，全买了，这局就得打", "上头战士"]
+  ]},
+  { q: "你被队友的枪线误伤了，你——", o: [
+    ["语音里“哎你打哪呢”，语气已经不太对了", "上头战士"],
+    ["“我们这是内鬼局吗哈哈”", "快乐搭子"],
+    ["“没事没事，是我站太前面了”", "万金油"],
+    ["“正好，我血少更敢冲”", "一枪超人"]
+  ]},
+  { q: "一天只能打三局，你会怎么用——", o: [
+    ["三局全排位，每局都要打出点高光", "一枪超人"],
+    ["打之前先看两把录像，把地图摸熟再上", "人形雷达"],
+    ["三局都打，但每局给自己定一个小目标", "定海神针"],
+    ["三局都打，稳稳地守我的点，不掉分就行", "铁门焊工"]
+  ]},
+  { q: "队友都在打正面，你会——", o: [
+    ["守好后面的点，别让人偷家", "铁门焊工"],
+    ["偷偷绕到侧面，找他们的背身", "老六艺术家"],
+    ["观察他们的站位习惯，找出规律", "数据复盘党"],
+    ["在语音里喊“我绕后了，你们等我信号”", "队伍氧气"]
+  ]},
+  { q: "赢了之后，你第一个动作是——", o: [
+    ["在语音里挨个夸一遍", "队伍氧气"],
+    ["直接开下一局，趁手感", "上头战士"],
+    ["截图，发群里", "快乐搭子"],
+    ["问一句“还来吗？我随便”", "万金油"]
+  ]},
+  { q: "你打游戏时最常说的一句话是——", o: [
+    ["“都行，你们定”", "万金油"],
+    ["“跟我上”", "一枪超人"],
+    ["“他们在这边”", "人形雷达"],
+    ["“别急，稳住”", "定海神针"]
+  ]},
+  { q: "对面明显在打你的点，你会——", o: [
+    ["报点、换位、让队友补位", "定海神针"],
+    ["死守，位置是我的", "铁门焊工"],
+    ["反着来，绕出去打他们的后排", "老六艺术家"],
+    ["先看他们几波的时间点，找规律", "数据复盘党"]
+  ]},
+  { q: "你的战绩是 9-14，你会——", o: [
+    ["冷静分析：我这几枪为什么空", "数据复盘党"],
+    ["“我今天状态不行，给你们当辅助吧”", "队伍氧气"],
+    ["越打越急，非要打回来", "上头战士"],
+    ["“反正赢了啊，管我几杠几”", "快乐搭子"]
+  ]},
+  { q: "朋友叫你打，但你今天状态很差——", o: [
+    ["打，反正聊天也开心", "快乐搭子"],
+    ["打，但我换个简单的位置玩", "万金油"],
+    ["打，而且上来就要拼枪，热手最快", "一枪超人"],
+    ["打，先跟着打两把找找手感", "人形雷达"]
+  ]},
+  { q: "你最先练的是什么——", o: [
+    ["听脚步、看小地图", "人形雷达"],
+    ["经济管理和节奏", "定海神针"],
+    ["点位和架枪位置", "铁门焊工"],
+    ["绕后路线和偷人的时机", "老六艺术家"]
+  ]},
+  { q: "决胜局你只剩一滴血，你——", o: [
+    ["找机会偷人，反正正面对不过", "老六艺术家"],
+    ["记住这个位置，下次提前架好", "数据复盘党"],
+    ["报点给队友：“我残血，我拉枪线”", "队伍氧气"],
+    ["直接冲出去换一个", "上头战士"]
+  ]},
+  { q: "队伍里的人会说你是——", o: [
+    ["冲锋的那个", "上头战士"],
+    ["开心果", "快乐搭子"],
+    ["补位的那个", "万金油"],
+    ["一枪定胜负的那个人", "一枪超人"]
+  ]},
+  { q: "打完最后一个回合，你会——", o: [
+    ["“再来一局，我手正热”", "一枪超人"],
+    ["“他们那个点太爱蹲了，下局我先去摸”", "人形雷达"],
+    ["“今天节奏有点乱，下局我们换个打法”", "定海神针"],
+    ["顺手把刚才那个点位再走一遍，看能不能守得更死", "铁门焊工"]
+  ]},
+  { q: "关掉游戏之前，你会——", o: [
+    ["把点位在训练场再走一遍", "铁门焊工"],
+    ["回味一下刚才那波绕后，越想越香", "老六艺术家"],
+    ["看一遍回放，把今天的问题记下来", "数据复盘党"],
+    ["在群里发一句“再来最后一把”，然后又打了四把", "上头战士"]
+  ]}
+];
+
+/* ================= 状态 ================= */
+var idx = 0, answers = [], locked = false;
+var KEYS = ["A","B","C","D"];
+var $ = function(id){ return document.getElementById(id); };
+
+function show(id){
+  var vs = document.querySelectorAll(".view");
+  for(var i=0;i<vs.length;i++){ vs[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQ(){
+  var q = QS[idx];
+  $("qNow").textContent = idx + 1;
+  $("qPct").textContent = Math.round(idx / QS.length * 100) + "%";
+  $("barFill").style.width = (idx / QS.length * 100) + "%";
+  $("qno").textContent = "Q" + (idx + 1);
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(pair, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + KEYS[i] + '</span><span class="t"></span>';
+    b.querySelector(".t").textContent = pair[0];
+    b.addEventListener("click", function(){ pick(i, b); });
+    box.appendChild(b);
+  });
+  $("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+  locked = false;
+}
+
+function pick(i, el){
+  if(locked) return;
+  locked = true;
+  el.classList.add("picked");
+  answers[idx] = QS[idx].o[i][1];
+  setTimeout(function(){
+    if(idx < QS.length - 1){ idx++; renderQ(); }
+    else { showResult(); }
+  }, 190);
+}
+
+function back(){
+  if(idx === 0) return;
+  idx--;
+  answers = answers.slice(0, idx);
+  renderQ();
+}
+
+/* ================= 计分 ================= */
+function tally(){
+  var c = {};
+  Object.keys(RESULTS).forEach(function(k){ c[k] = 0; });
+  answers.forEach(function(t){ if(c[t] !== undefined) c[t]++; });
+  var arr = Object.keys(c).map(function(k){ return {k:k, n:c[k]}; });
+  arr.sort(function(a,b){ return b.n - a.n; });
+  return arr;
+}
+
+function showResult(){
+  var arr = tally();
+  var main = arr[0], aux = arr[1];
+  var R = RESULTS[main.k], A = RESULTS[aux.k];
+  var tie = main.n === aux.n;
+  var html = "";
+
+  html += '<div class="rescard">';
+  html += '<div class="stamp">结 果 已 生 成 · MATCH FOUND</div>';
+  html += '<div class="emoji">' + R.emoji + '</div>';
+  html += '<div class="resname"><small>你的开黑人格</small>' + main.k + '</div>';
+  html += '<p class="slogan">「' + R.slogan + '」</p>';
+  html += '<span class="tagline">人设：' + R.persona + '</span>';
+  html += '<div class="block"><h3>一 句 话</h3><p>' + R.one + '</p></div>';
+  html += '<div class="block"><h3>你 打 游 戏 的 样 子</h3><p>' + R.play + '</p></div>';
+  html += '<div class="block"><h3>队 伍 里 的 作 用</h3><p>' + R.role + '</p></div>';
+  html += '<div class="block"><h3>一 点 小 建 议</h3><p>' + R.advice + '</p></div>';
+  html += '</div>';
+
+  html += '<div class="aux"><h4>' + (tie ? '并列人格' : '隐藏辅助人格') + '　' + aux.k + ' · ' + A.emoji + '</h4>';
+  html += '<p>' + (tie
+    ? '它和主人格的分数一样高，说明你身上同时有两种人格：「' + A.slogan + '」。两条都可以往自己身上套一套。'
+    : '「' + A.slogan + '」。次高分往往更像真实状态——打游戏的人本来就是多面的，两条一起看更准。') + '</p></div>';
+
+  html += '<div class="mix"><h4>你 的 人 格 成 分</h4>';
+  var maxN = arr[0].n || 1;
+  arr.slice(0, 4).forEach(function(it){
+    var pct = it.n / maxN * 100;
+    html += '<div class="row"><span class="nm">' + it.k + '</span>';
+    html += '<span class="tr"><i style="width:' + Math.max(pct, 6) + '%"></i></span>';
+    html += '<span class="ct">' + it.n + '</span></div>';
+  });
+  html += '</div>';
+
+  $("resultBox").innerHTML = html;
+  show("v-result");
+
+  window.__share = "我测出来是「" + main.k + "」：" + R.slogan + "。辅助人格是「" + aux.k + "」。你也来测测你是哪种无畏契约人格？32题开黑人格测试。";
+}
+
+/* ================= 交互 ================= */
+$("startBtn").addEventListener("click", function(){ idx = 0; answers = []; renderQ(); show("v-quiz"); });
+$("backBtn").addEventListener("click", back);
+$("againBtn").addEventListener("click", function(){ idx = 0; answers = []; renderQ(); show("v-quiz"); });
+$("copyBtn").addEventListener("click", function(){
+  var text = window.__share || "";
+  if(!text) return;
+  var done = function(){ toast("已复制，去评论区打卡吧"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text, done); });
+  } else { legacyCopy(text, done); }
+});
+function legacyCopy(text, cb){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); cb(); }catch(e){ toast("长按上方文字手动复制"); }
+  document.body.removeChild(ta);
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+}
+document.addEventListener("keydown", function(e){
+  if(!$("v-quiz").classList.contains("active")) return;
+  var n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4){
+    var btns = $("opts").querySelectorAll(".opt");
+    if(btns[n-1]) btns[n-1].click();
+  }
+});
+</script>
+</body>
+</html>
