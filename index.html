@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>TA是不是也在偷偷喜欢你？｜32题心动信号测试</title>
+<meta name="description" content="32道生活化心动小题，测出你俩之间到底是哪一种。10种结果：双向奔赴、友达以上、偷偷暗恋、观望、故作镇定、纯友谊、暧昧拉扯、礼貌友好、信号错位、时机未到。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#FFF7F0;
+    --ink:#241C1A;
+    --sub:#6F605A;
+    --muted:#A4938B;
+    --line:#F1E2D7;
+    --pink:#FF6B81;
+    --pink-soft:#FFB3C1;
+    --yellow:#FFD166;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 108% -8%, #FFE6EC 0%, rgba(255,230,236,0) 62%),
+      radial-gradient(820px 460px at -12% 6%, #FFF2D5 0%, rgba(255,242,213,0) 58%),
+      var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:520px;margin:0 auto;padding:16px 18px calc(34px + env(safe-area-inset-bottom));}
+  .view{display:none;}
+  .view.active{display:block;animation:rise .36s cubic-bezier(.22,.9,.3,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  /* ---------- 封面 ---------- */
+  .hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 20px 44px rgba(255,120,145,.20);}
+  .hero img{display:block;width:100%;height:auto;}
+  .hero::after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);}
+  .brand{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted);}
+  .brand i{width:22px;height:2px;background:var(--pink-soft);display:block;border-radius:2px;}
+  h1{font-size:30px;line-height:1.26;font-weight:900;letter-spacing:-.6px;margin:16px 0 6px;}
+  h1 b{color:var(--pink);}
+  .sub{margin:0 0 14px;font-size:14px;color:var(--sub);letter-spacing:.3px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;}
+  .chip{font-size:12px;color:#8A6A5C;background:#fff;border:1px dashed #F0D9CB;border-radius:999px;padding:6px 10px;font-weight:500;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:16px 18px;border-radius:18px;border:none;
+    font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.5px;cursor:pointer;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn.primary{background:linear-gradient(118deg,#FF6B81 0%,#FF8E7A 100%);color:#fff;box-shadow:0 14px 26px rgba(255,107,129,.34);}
+  .btn.ghost{background:#fff;color:var(--sub);border:2px solid var(--line);box-shadow:none;font-size:15px;padding:13px 18px;}
+  .tiny{margin:14px 2px 0;font-size:12px;line-height:1.7;color:var(--muted);text-align:center;}
+
+  /* ---------- 答题 ---------- */
+  .qhead{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);margin:4px 2px 8px;}
+  .qhead b{color:var(--pink);font-size:14px;}
+  .bar{height:8px;border-radius:999px;background:#FFE6DC;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FFD166,#FF6B81);transition:width .32s cubic-bezier(.22,.9,.3,1);}
+  .qcard{background:var(--card);border-radius:24px;padding:24px 20px 20px;margin-top:16px;box-shadow:0 16px 34px rgba(36,28,26,.07);}
+  .qno{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--pink-soft);}
+  .qtext{margin:0 0 18px;font-size:21px;line-height:1.46;font-weight:800;letter-spacing:-.3px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+    background:#FFFDFB;border:2px solid #F4E7DD;border-radius:16px;
+    padding:14px 14px;font-family:inherit;font-size:15.5px;line-height:1.55;color:#3B302C;
+    cursor:pointer;transition:all .18s ease;
+  }
+  .opt .k{
+    flex:0 0 22px;height:22px;border-radius:50%;background:#FFEAD9;color:#C4794B;
+    font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+    transition:all .18s ease;
+  }
+  .opt span.t{flex:1;}
+  .opt:hover{border-color:#FFC2CE;transform:translateY(-1px);}
+  .opt.picked{background:linear-gradient(118deg,#FFF0F3,#FFF8EC);border-color:#FF9FB2;}
+  .opt.picked .k{background:var(--pink);color:#fff;}
+  .qfoot{display:flex;gap:10px;margin-top:14px;}
+
+  /* ---------- 结果 ---------- */
+  .rescard{background:var(--card);border-radius:26px;padding:26px 22px;box-shadow:0 18px 40px rgba(36,28,26,.08);position:relative;overflow:hidden;}
+  .rescard::before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,#FFE3EA,rgba(255,227,234,0) 70%);}
+  .emoji{font-size:44px;line-height:1;margin-bottom:10px;}
+  .resname{font-size:32px;font-weight:900;letter-spacing:-1px;margin:0 0 6px;}
+  .resname small{display:block;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--muted);margin-bottom:6px;}
+  .slogan{font-size:16px;font-weight:700;color:var(--pink);margin:0 0 18px;line-height:1.5;}
+  .block{border-top:1px solid #F6EAE1;padding-top:14px;margin-top:14px;}
+  .block h3{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);}
+  .block p{margin:0;font-size:15px;line-height:1.75;color:#3B302C;}
+  .tagline{display:inline-block;margin:0 0 2px;font-size:12px;font-weight:700;color:#B0795E;background:#FFF3E6;border-radius:8px;padding:4px 8px;}
+
+  .aux{margin-top:12px;background:#FFFDF7;border:2px dashed #F3E2D2;border-radius:20px;padding:16px 18px;}
+  .aux h4{margin:0 0 6px;font-size:13px;font-weight:800;color:#B0795E;letter-spacing:1px;}
+  .aux p{margin:0;font-size:14px;line-height:1.7;color:#5B4C45;}
+
+  .mix{margin-top:12px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 26px rgba(36,28,26,.05);}
+  .mix h4{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);}
+  .row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px;}
+  .row .nm{flex:0 0 68px;color:#5B4C45;font-weight:600;}
+  .row .tr{flex:1;height:9px;border-radius:999px;background:#F6EDE6;overflow:hidden;}
+  .row .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD166,#FF8E9E);}
+  .row .ct{flex:0 0 28px;text-align:right;color:var(--muted);font-size:12px;}
+
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+  .foot-note{margin:16px 4px 0;font-size:12px;line-height:1.75;color:var(--muted);text-align:center;}
+
+  .toast{
+    position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);
+    background:rgba(36,28,26,.9);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .28s ease;z-index:99;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (max-width:360px){
+    h1{font-size:26px;} .qtext{font-size:19px;} .resname{font-size:27px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 视图：封面 ===== -->
+  <section class="view active" id="v-cover">
+    <div class="brand"><i></i>心动信号测试<i></i></div>
+    <div class="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LRsDb3TXtoLEhFxcCGjcYGFJnxe" alt="TA是不是也在偷偷喜欢你"></div>
+    <h1>TA是不是也在<b>偷偷喜欢你</b>？</h1>
+    <p class="sub">32题 · 凭第一直觉选 · 别想太久，一分析就不准了</p>
+    <div class="chips">
+      <span class="chip">双向奔赴</span>
+      <span class="chip">友达以上</span>
+      <span class="chip">偷偷暗恋</span>
+      <span class="chip">观望</span>
+      <span class="chip">故作镇定</span>
+      <span class="chip">纯友谊</span>
+      <span class="chip">暧昧拉扯</span>
+      <span class="chip">礼貌友好</span>
+      <span class="chip">信号错位</span>
+      <span class="chip">时机未到</span>
+    </div>
+    <button class="btn primary" id="startBtn">开始测（约 2 分钟）</button>
+    <p class="tiny">纯娱乐，只玩心跳不玩命｜测完别去质问TA</p>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section class="view" id="v-quiz">
+    <div class="qhead"><span>第 <b id="qNow">1</b> / 32 题</span><span id="qPct">3%</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="qcard" id="qcard">
+      <p class="qno" id="qno">Q1</p>
+      <h2 class="qtext" id="qtext">加载中…</h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="qfoot"><button class="btn ghost" id="backBtn">上一题</button></div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class="view" id="v-result">
+    <div id="resultBox"></div>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">复制结果文案，去评论区打卡</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+    </div>
+    <p class="foot-note">长按截屏即可保存你的结果卡｜测试只说明TA现在站在哪儿，说明不了你们要往哪儿走</p>
+  </section>
+
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ================= 数据：结果池 ================= */
+var RESULTS = {
+  "双向奔赴": {
+    emoji: "💘",
+    slogan: "你俩就差一个人先开口",
+    persona: "双向暗号发射器",
+    one: "两台Wi-Fi对着开，密码都是对方生日，就是谁都不肯先说“我连上了”。",
+    signal: "TA的“顺便”越来越不顺便，你的“路过”越来越绕远。聊天记录往下翻三屏都是“哈哈哈”，但每个“哈哈哈”后面都还跟着三句话。",
+    advice: "找个具体的事开口，别等“合适的时机”。时机不是等来的，是被开口这件事创造出来的。"
+  },
+  "友达以上": {
+    emoji: "🧋",
+    slogan: "再靠近一点就变质了",
+    persona: "卡在安检门前的友谊临界体",
+    one: "你们像一杯奶茶只剩最后一口，谁喝都合理，谁喝都心虚。",
+    signal: "朋友早就默认你俩是一对，只有你俩在认真演“没有没有”。TA在你面前毫无形象，但别人调侃你的时候，TA第一个接话。",
+    advice: "把日常场景换成非日常场景，制造一次“只有你们俩”的场合。熟到没有边界感的关系，需要一点陌生感来照镜子。"
+  },
+  "偷偷暗恋": {
+    emoji: "🫧",
+    slogan: "TA也喜欢你，只是不敢说",
+    persona: "隐形情书快递员",
+    one: "TA把你的每条动态看了三遍，在评论区打下一句“哈哈哈”，删掉，换成一个“嗯”。",
+    signal: "秒看你的消息但不秒回；记得你随口说过的小事；在你面前要么突然安静，要么突然话多。",
+    advice: "给TA一个不用表白的台阶。你先说一句很轻的、随时可以收回的话，比如“我今天有点想找你说话”。"
+  },
+  "观望": {
+    emoji: "🔍",
+    slogan: "有感觉，但还在观察你",
+    persona: "拿着放大镜的人间考察员",
+    one: "TA心里已经给你打了草稿分，但还在核对细节：你对服务员的态度，你笑得是不是真的开心。",
+    signal: "回得不算快，但每条都认真；会打听“你朋友都是什么样的人”；在你面前格外注意自己的表现。",
+    advice: "不用加速，稳住就好。观望型最怕的不是慢，是忽冷忽热——TA一犹豫，就会退回观察位。"
+  },
+  "故作镇定": {
+    emoji: "🎭",
+    slogan: "嘴上说没有，身体很诚实",
+    persona: "嘴替叛徒",
+    one: "TA说“我不太会拍照”，然后给你拍了四十七张。",
+    signal: "说着“没注意”却知道你换过几次头像；说着“我不挑”却永远点你爱吃的那家；说着“顺路”却多绕了两个红绿灯。",
+    advice: "别拆穿，配合演出。你越当真，TA越慌；你越放松，TA越露馅。"
+  },
+  "纯友谊": {
+    emoji: "🤝",
+    slogan: "TA真的只把你当朋友",
+    persona: "把你放进“搭子”文件夹的耿直选手",
+    one: "TA对你是真的好，但那种好，跟对隔壁桌的好是同款包装。",
+    signal: "什么都能聊，但从不聊“我们”；会热心地给你介绍对象，还帮你把关。",
+    advice: "别难过，能当TA的长期饭搭子，本身也是一种编制。要么接受这个位置，要么换个人心跳，两条路都不丢人。"
+  },
+  "暧昧拉扯": {
+    emoji: "🎣",
+    slogan: "享受这个过程，就是不表态",
+    persona: "专业“差一点点”运动员",
+    one: "TA每次都在临门一脚的地方停住，然后回头看你有没有跟上来。",
+    signal: "话说一半，笑到一半，约到一半；你一热TA就退半步，你一冷TA就贴上来。",
+    advice: "可以陪TA玩，但给自己定个期限。拉扯是乐趣，不是终点。"
+  },
+  "礼貌友好": {
+    emoji: "🎀",
+    slogan: "TA对谁都这样，别多想",
+    persona: "社交自动回复机器人（友善版）",
+    one: "TA的温柔是出厂设置，不是定制服务。",
+    signal: "回复永远得体，但从不延伸话题；你收到的那份好，隔壁工位、隔壁班也收到了同款。",
+    advice: "不亏，但别加戏。想确认，就看TA对你有没有“只对你”的那一点不一样——比如TA会不会主动开启话题。"
+  },
+  "信号错位": {
+    emoji: "📡",
+    slogan: "你的心动，TA根本没接收到",
+    persona: "信号屏蔽器成精",
+    one: "你发的“在吗”在TA那里显示为“在”；你发的“我有点想你”在TA那里显示为“今天天气不错”。",
+    signal: "你抛十个梗，TA回十句字面意思；你暗示半天，TA很热心地帮你分析利弊。",
+    advice: "别再用暗示了。对屏蔽器，直接说人话最高效，而且你会发现TA其实很好沟通。"
+  },
+  "时机未到": {
+    emoji: "⏳",
+    slogan: "有戏，但眼下不是时候",
+    persona: "被生活按下暂停键的潜力股",
+    one: "氛围是对的，但TA手上正压着一堆事：论文、KPI、家里的事。",
+    signal: "不是不回，是回得晚但一定回；会主动解释“我最近真的在赶东西”；约你的时候总在“等我忙完这阵”。",
+    advice: "留个位置，别急着下结论。等TA把手上的事清空，看TA会不会主动。"
+  }
+};
+
+/* ================= 数据：32题 ================= */
+var QS = [
+  { q: "半夜一句“睡了没”，TA——", o: [
+    ["秒回“没睡，等你这句话呢”，说完直接打语音过来", "双向奔赴"],
+    ["“没睡，我正好要找你借个充电器”——借口比回消息还快", "友达以上"],
+    ["三分钟后回“没睡”，然后你发现TA刚给你上一条动态点了赞", "偷偷暗恋"],
+    ["第二天早上回“昨晚睡了，怎么啦”，还跟了一个认真的问句", "观望"]
+  ]},
+  { q: "约饭时，TA给的理由是——", o: [
+    ["“正好想听听你的看法，你比较懂这块。”（其实这家店TA查了一晚上）", "观望"],
+    ["“随便吃吃，我不挑。”（然后提前半小时到店门口排队）", "故作镇定"],
+    ["“人多热闹，我把小A也叫上了，咱们AA。”", "纯友谊"],
+    ["“就我们俩吧，人多说话不方便……你要叫别人也行。”（说完一直看你）", "暧昧拉扯"]
+  ]},
+  { q: "你在群里甩了个冷笑话，TA——", o: [
+    ["群里一声不吭，私聊你：“这个笑点只有我懂吧。”", "暧昧拉扯"],
+    ["群里回“哈哈哈”，跟回别人那条一模一样", "礼貌友好"],
+    ["群里回“？？？”，然后私聊问你“这梗哪来的”", "信号错位"],
+    ["半小时后私聊：“刚在忙，才看到，挺好笑的。”顺手补一句“你最近心情不错？”", "时机未到"]
+  ]},
+  { q: "TA这阵子在赶论文、赶项目，对你的表现是——", o: [
+    ["消息回得慢，但每条都回，还解释一句“我这几天真的在赶东西”", "时机未到"],
+    ["再忙也抽三分钟打个电话：“听你说两句我就有电了。”", "双向奔赴"],
+    ["把你的名字写进待办：“忙完这阵，第一件事找你吃饭。”", "友达以上"],
+    ["不打扰你，但每天半夜准时给你点个赞，像打卡", "偷偷暗恋"]
+  ]},
+  { q: "你换了头像，TA——", o: [
+    ["一句话没说，第二天你发现TA的头像换成了同色系", "偷偷暗恋"],
+    ["“新头像不错，在哪拍的？”——顺便问出了地点和同行的人", "观望"],
+    ["“哦，换了吗？没注意。”（但你每张照片的细节TA都能说出来）", "故作镇定"],
+    ["“哟，这是你？修图修得挺狠啊哈哈哈哈哈”", "纯友谊"]
+  ]},
+  { q: "你说“我今天有点不舒服”，TA——", o: [
+    ["“多喝热水，不行我给你带点药，我家囤了一抽屉。”", "纯友谊"],
+    ["“那我今晚陪你聊到睡着吧……你别当真啊，我正好也睡不着。”", "暧昧拉扯"],
+    ["“啊那你要注意身体，好好休息。”（然后转头发了条朋友圈）", "礼貌友好"],
+    ["“不舒服？是不是昨天那杯冰的？我早说了……”（开始分析，完全没往心疼你那上走）", "信号错位"]
+  ]},
+  { q: "你含蓄地说“最近想找个人一起看电影”，TA——", o: [
+    ["“对，最近片子挺多的，你去看那部了吗？”", "信号错位"],
+    ["“等我忙完这周，我陪你去。”（周五真的发来了排片表）", "时机未到"],
+    ["“我正好有两张票，周六？”（票是刚买的）", "双向奔赴"],
+    ["“你终于说了，我等这句好久了——不过我们是朋友哈。”", "友达以上"]
+  ]},
+  { q: "走路的时候，TA和你——", o: [
+    ["很自然地走在你外侧，肩膀撞你一下也不躲", "友达以上"],
+    ["保持半步距离，你一停TA也停，你一回头TA在看别处", "偷偷暗恋"],
+    ["留一点距离，但过马路时伸手挡了一下", "观望"],
+    ["“我走路快，你别跟丢。”（然后放慢到跟你一个速度）", "故作镇定"]
+  ]},
+  { q: "你夸TA“你今天挺好看”，TA——", o: [
+    ["“有吗？随便穿的。”（那件衣服是新的）", "故作镇定"],
+    ["“谢谢啊，你今天也人模人样的。”", "纯友谊"],
+    ["“哦？那你多看两眼，明天可就不一定了。”", "暧昧拉扯"],
+    ["“谢谢～你也很好看呀。”（对每个人都这么说）", "礼貌友好"]
+  ]},
+  { q: "你生日，TA——", o: [
+    ["群里准点发“生日快乐”，标准流程，一步不落", "礼貌友好"],
+    ["送了你一个礼物，你到现在没想明白为什么是这个（TA以为你超喜欢）", "信号错位"],
+    ["当天只说了句“生日快乐”，三天后补了一顿很正式的饭", "时机未到"],
+    ["零点发来一大段话，最后一句是：“我在楼下，下来一下。”", "双向奔赴"]
+  ]},
+  { q: "你说“我到了”，TA——", o: [
+    ["“我看到你了，往左看。”（人已经在门口等着）", "双向奔赴"],
+    ["“好，我马上下来，给你带了杯热的。”", "友达以上"],
+    ["“好。”（然后一直在窗口看着你走到门口）", "偷偷暗恋"],
+    ["“你先上去，我这边还有点事，一会儿找你。”（其实已经在路上了）", "观望"]
+  ]},
+  { q: "朋友问TA“你俩是不是有点什么”，TA——", o: [
+    ["“别乱说，我们就是聊得来。”（然后偷偷看你反应）", "观望"],
+    ["“怎么可能，我眼光很高的。”（说完立刻给你发了条消息）", "故作镇定"],
+    ["“啊？我们不是好哥们吗哈哈。”（语气真诚得让人无从反驳）", "纯友谊"],
+    ["“你猜。”（笑而不答，然后转头看你）", "暧昧拉扯"]
+  ]},
+  { q: "你深夜发了条有点丧的动态，TA——", o: [
+    ["私聊：“睡了吗？没睡的话，我陪你骂两句。”", "暧昧拉扯"],
+    ["点了个赞，评论“加油呀”", "礼貌友好"],
+    ["评论“哈哈哈怎么了”，然后这个话题就过去了", "信号错位"],
+    ["第二天早上才看到：“昨晚睡了，现在还好吗？”", "时机未到"]
+  ]},
+  { q: "你借了TA一样东西（书、耳机、充电宝），还的时候——", o: [
+    ["“不着急，你用着吧，我最近也用不上。”（其实TA明天就要用）", "时机未到"],
+    ["“放你那儿吧，下次见面还得还我，多有理由。”", "双向奔赴"],
+    ["“你还真还啊？我都忘了借你了。”", "友达以上"],
+    ["“你还回来我挺意外的……我以为你会留着。”（说完有点不好意思）", "偷偷暗恋"]
+  ]},
+  { q: "一起拍照，TA——", o: [
+    ["站得有点远，但后来偷偷把合照截了你那半张当头像", "偷偷暗恋"],
+    ["“我们合一张吧？”——精挑细选了第三张才发你", "观望"],
+    ["“我不上镜，你拍景吧。”（结果相册里全是你的照片）", "故作镇定"],
+    ["直接搂过来比耶，姿势十八连拍，一秒一张", "纯友谊"]
+  ]},
+  { q: "TA发了条朋友圈，你去评论，TA——", o: [
+    ["秒回一个“哈哈哈”加狗头", "纯友谊"],
+    ["不回复，但半小时后发了条只有你能看懂的朋友圈", "暧昧拉扯"],
+    ["回“谢谢～”，和别人评论底下的回复一个字都不差", "礼貌友好"],
+    ["回了你一个“？”，然后私聊：“你刚评论那句啥意思？”", "信号错位"]
+  ]},
+  { q: "你试探地说“我朋友说我们俩挺配的”，TA——", o: [
+    ["“啊？哪个朋友，我认识吗？”", "信号错位"],
+    ["“你朋友挺会说话的。”（笑一下，然后聊别的）", "时机未到"],
+    ["“我也这么觉得。”（没有任何过渡）", "双向奔赴"],
+    ["“那是，我们默契度确实高。”（把“配”翻译成了“默契”）", "友达以上"]
+  ]},
+  { q: "TA给你带了杯奶茶，说——", o: [
+    ["“顺手买的，买一送一。”（但你那杯是你常喝的口味）", "友达以上"],
+    ["“不知道你喝什么，随便买的。”（备注写着少冰三分糖，跟你上次说的一字不差）", "偷偷暗恋"],
+    ["“我记得你提过这家，就试了一下。”", "观望"],
+    ["“我不爱喝这个，买多了。”（自己手里也捧着一杯同款）", "故作镇定"]
+  ]},
+  { q: "你开玩笑说“要不我们在一起算了”，TA——", o: [
+    ["“你别乱说，我当真了怎么办。”（说完自己先脸红）", "故作镇定"],
+    ["“哈哈哈哈你想得美，先把欠我的那顿饭还了。”", "纯友谊"],
+    ["“那你先追我啊。”（三秒后补一句“开玩笑的”）", "暧昧拉扯"],
+    ["“哈哈你这玩笑开得～”（然后自然地把话题岔开）", "礼貌友好"]
+  ]},
+  { q: "TA加班、上课到很晚，你问“结束了吗”，TA——", o: [
+    ["“刚结束，谢谢你关心呀，你早点睡。”", "礼貌友好"],
+    ["“结束了，你也刚下班？”（完全没意识到你在等TA）", "信号错位"],
+    ["“还有一会儿，你先睡，明天跟你细说。”（第二天真的详细讲了）", "时机未到"],
+    ["“结束了，我现在过去找你，给我十分钟。”", "双向奔赴"]
+  ]},
+  { q: "你们并排坐着各看各的手机，TA——", o: [
+    ["把手机往你这边歪：“你看这个，好像你。”", "双向奔赴"],
+    ["直接把手机塞给你：“帮我回条消息，我不想打字。”", "友达以上"],
+    ["屏幕亮起来的时候下意识遮了一下，然后有点慌", "偷偷暗恋"],
+    ["眼角余光一直在瞟你有没有在看TA的手机", "观望"]
+  ]},
+  { q: "你换了新发型、新衣服，TA——", o: [
+    ["“挺好看的。”（认真看了两秒）", "观望"],
+    ["“还行吧。”（然后一整天在你旁边晃）", "故作镇定"],
+    ["“哟，剪头了？显脸小。”（音量整个教室都能听见）", "纯友谊"],
+    ["“嗯……有点好看。不过我觉得你之前那样也不错。”（说完自己改口“都好看”）", "暧昧拉扯"]
+  ]},
+  { q: "你生病请假，TA在群里——", o: [
+    ["群里不说话，私聊你：“要不要给你带点吃的？”然后真的带了", "暧昧拉扯"],
+    ["群里@你：“注意休息呀”，加一个关心的表情包", "礼貌友好"],
+    ["群里问“你人呢？”——然后话题就翻篇了", "信号错位"],
+    ["群里没吭声，晚上私聊：“今天还好吗？我这几天也忙得晕头转向。”", "时机未到"]
+  ]},
+  { q: "TA要离开这座城市一阵子（出差、回家、实习），TA——", o: [
+    ["“等我回来我们再约。”（回来后第一个找你）", "时机未到"],
+    ["“我每天跟你视频。”（然后真的每天）", "双向奔赴"],
+    ["“帮我照看一下我那盆花，回来请你吃饭。”（给下次见面留了个理由）", "友达以上"],
+    ["什么都没说，走之前给你留了个小东西", "偷偷暗恋"]
+  ]},
+  { q: "你给TA发了一大段心里话，TA——", o: [
+    ["隔了很久回：“我看了好几遍。”（然后没有下文）", "偷偷暗恋"],
+    ["认真回了一大段，最后一句是：“你最近是不是压力有点大？”", "观望"],
+    ["“嗯，我知道了。”（第二天给你带了你爱吃的那家）", "故作镇定"],
+    ["“你怎么了？走，吃顿好的，我请。”", "纯友谊"]
+  ]},
+  { q: "你们一起打游戏、追剧，TA——", o: [
+    ["全程指挥你，输了怪你，赢了说“我们真强”", "纯友谊"],
+    ["“你要是输了，就答应我一件事。”（然后故意放水）", "暧昧拉扯"],
+    ["“你玩得挺好的呀。”（TA对每个队友都这么夸）", "礼貌友好"],
+    ["你在游戏里暗示半天，TA全程只讨论出装和战术", "信号错位"]
+  ]},
+  { q: "你偷偷把TA的备注改成了一个有点特别的名字，TA发现了——", o: [
+    ["“你怎么把我改名叫这个？”（完全没往那方面想）", "信号错位"],
+    ["“这个备注……挺有意思的。”（笑一下，没多问）", "时机未到"],
+    ["“那我也改一个。”（改成了只有你俩懂的那个）", "双向奔赴"],
+    ["“你终于承认我是特殊的那一个了？”（半开玩笑，眼神很认真）", "友达以上"]
+  ]},
+  { q: "下雨了，只有一把伞，TA——", o: [
+    ["“挤一挤呗，反正也不远。”（很自然地把伞往你这边偏）", "友达以上"],
+    ["“你打吧，我淋一点没事。”（说完站在离你半步的地方）", "偷偷暗恋"],
+    ["“打车吧，淋湿了容易感冒。”（然后自己把车叫了）", "观望"],
+    ["“我不怕淋。”（把伞整个塞给你，自己冲进雨里）", "故作镇定"]
+  ]},
+  { q: "你发消息说“我今天有点想你”，TA——", o: [
+    ["“你发错人了吧。”（然后一直没放下手机）", "故作镇定"],
+    ["“哈哈哈哈你喝多了吧。”", "纯友谊"],
+    ["“想我哪一点？说清楚。”（然后开始撩）", "暧昧拉扯"],
+    ["“哈哈谢谢～我也挺想大家的。”（把“你”变成了“大家”）", "礼貌友好"]
+  ]},
+  { q: "聚会上有人起哄让你们俩合唱，TA——", o: [
+    ["“可以呀，唱什么？”（很大方，跟谁都能唱）", "礼貌友好"],
+    ["“啊？我不太会唱，你们玩。”（完全没听出起哄的意思）", "信号错位"],
+    ["“下次吧，今天状态不好。”（散场后问你要不要一起走）", "时机未到"],
+    ["直接把话筒递给你，唱到一半的时候转头看你笑", "双向奔赴"]
+  ]},
+  { q: "你随口说“我最近在减肥”，TA——", o: [
+    ["“减什么减，你这样挺好，走，我请你吃饭。”", "友达以上"],
+    ["“那你别饿着。”（第二天给你带了一份低卡的）", "偷偷暗恋"],
+    ["“健康最重要，别太极端。”（然后发来一篇科普）", "观望"],
+    ["“我陪你减。”（每天准点问你今天练了没）", "故作镇定"]
+  ]},
+  { q: "聊到很晚，你说“该睡了”，TA——", o: [
+    ["“哦，那睡吧。”（三分钟后发来一句“睡了吗”）", "故作镇定"],
+    ["“行，明天见，别做噩梦。”", "纯友谊"],
+    ["“再聊五分钟。”（然后聊到了两点）", "暧昧拉扯"],
+    ["“晚安～早点休息。”（对每个人都这么说）", "礼貌友好"]
+  ]}
+];
+
+/* ================= 状态 ================= */
+var idx = 0;
+var answers = [];
+var locked = false;
+
+var $ = function(id){ return document.getElementById(id); };
+var KEYS = ["A","B","C","D"];
+
+function show(id){
+  var vs = document.querySelectorAll(".view");
+  for(var i=0;i<vs.length;i++){ vs[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQ(){
+  var q = QS[idx];
+  $("qNow").textContent = idx + 1;
+  $("qPct").textContent = Math.round((idx) / QS.length * 100) + "%";
+  $("barFill").style.width = (idx / QS.length * 100) + "%";
+  $("qno").textContent = "Q" + (idx + 1);
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(pair, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + KEYS[i] + '</span><span class="t"></span>';
+    b.querySelector(".t").textContent = pair[0];
+    b.addEventListener("click", function(){ pick(i, b); });
+    box.appendChild(b);
+  });
+  $("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+  locked = false;
+}
+
+function pick(i, el){
+  if(locked) return;
+  locked = true;
+  el.classList.add("picked");
+  answers[idx] = QS[idx].o[i][1];
+  setTimeout(function(){
+    if(idx < QS.length - 1){
+      idx++;
+      renderQ();
+    } else {
+      showResult();
+    }
+  }, 190);
+}
+
+function back(){
+  if(idx === 0) return;
+  idx--;
+  answers = answers.slice(0, idx);
+  renderQ();
+}
+
+/* ================= 计分 ================= */
+function tally(){
+  var c = {};
+  Object.keys(RESULTS).forEach(function(k){ c[k] = 0; });
+  answers.forEach(function(t){ if(c[t] !== undefined) c[t]++; });
+  var arr = Object.keys(c).map(function(k){ return {k:k, n:c[k]}; });
+  arr.sort(function(a,b){ return b.n - a.n; });
+  return arr;
+}
+
+function showResult(){
+  var arr = tally();
+  var main = arr[0], aux = arr[1];
+  var R = RESULTS[main.k], A = RESULTS[aux.k];
+  var tie = main.n === aux.n;
+  var html = "";
+
+  html += '<div class="rescard">';
+  html += '<div class="emoji">' + R.emoji + '</div>';
+  html += '<div class="resname"><small>你的心动结果</small>' + main.k + '型</div>';
+  html += '<p class="slogan">「' + R.slogan + '」</p>';
+  html += '<span class="tagline">人设：' + R.persona + '</span>';
+  html += '<div class="block"><h3>一 句 话</h3><p>' + R.one + '</p></div>';
+  html += '<div class="block"><h3>TA 的 信 号</h3><p>' + R.signal + '</p></div>';
+  html += '<div class="block"><h3>你 可 以 怎 么 做</h3><p>' + R.advice + '</p></div>';
+  html += '</div>';
+
+  html += '<div class="aux"><h4>' + (tie ? '并列结果' : '隐藏辅助结果') + '　' + aux.k + '型 · ' + A.emoji + '</h4>';
+  html += '<p>' + (tie
+    ? '它和主结果的分数一样高，说明你身上同时有两种气质：「' + A.slogan + '」。两条都可以往自己身上套一套。'
+    : '「' + A.slogan + '」。次高分往往更接近真实——人本来就是复合的，两条一起看更准。') + '</p></div>';
+
+  html += '<div class="mix"><h4>你 的 心 动 成 分</h4>';
+  var maxN = arr[0].n || 1;
+  arr.slice(0, 4).forEach(function(it){
+    var pct = it.n / maxN * 100;
+    html += '<div class="row"><span class="nm">' + it.k + '</span>';
+    html += '<span class="tr"><i style="width:' + Math.max(pct, 6) + '%"></i></span>';
+    html += '<span class="ct">' + it.n + '</span></div>';
+  });
+  html += '</div>';
+
+  $("resultBox").innerHTML = html;
+  show("v-result");
+
+  window.__share = "我测出来是「" + main.k + "型」：" + R.slogan + "。隐藏辅助结果是「" + aux.k + "型」。你也来测测TA是不是也在偷偷喜欢你？32题心动信号测试。";
+}
+
+/* ================= 交互 ================= */
+$("startBtn").addEventListener("click", function(){
+  idx = 0; answers = []; renderQ(); show("v-quiz");
+});
+$("backBtn").addEventListener("click", back);
+$("againBtn").addEventListener("click", function(){
+  idx = 0; answers = []; renderQ(); show("v-quiz");
+});
+$("copyBtn").addEventListener("click", function(){
+  var text = window.__share || "";
+  if(!text) return;
+  var done = function(){ toast("已复制，去评论区打卡吧"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text, done); });
+  } else {
+    legacyCopy(text, done);
+  }
+});
+function legacyCopy(text, cb){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); cb(); }catch(e){ toast("长按上方文字手动复制"); }
+  document.body.removeChild(ta);
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+}
+document.addEventListener("keydown", function(e){
+  if(!$("v-quiz").classList.contains("active")) return;
+  var n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4){
+    var btns = $("opts").querySelectorAll(".opt");
+    if(btns[n-1]) btns[n-1].click();
+  }
+});
+</script>
+</body>
+</html>
